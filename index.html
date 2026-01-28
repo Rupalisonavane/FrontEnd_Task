@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BOGO Offer</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.card {
+  background: #fff;
+  width: 380px;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.header {
+  text-align: center;
+  color: #ff6f7d;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.offer {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+}
+
+.offer.active {
+  border: 2px solid #ff6f7d;
+  background: #fff6f7;
+}
+
+.offer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.discount {
+  background: #ff6f7d;
+  color: white;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+
+.price {
+  font-weight: bold;
+}
+
+.strike {
+  text-decoration: line-through;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.popular {
+  position: absolute;
+  top: -12px;
+  right: -2px;
+  background: #ff6f7d;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 0 0 0 6px;
+}
+
+.details {
+  display: none;
+  margin-top: 15px;
+}
+
+.offer.active .details {
+  display: block;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+select {
+  padding: 6px;
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  color: #ff6f7d;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #ff6f7d;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="header">YAY! It’s BOGO</div>
+
+  <!-- Top Box -->
+  <div class="offer" onclick="selectOffer(1)">
+    <div class="offer-header">
+      <div class="left">
+        <input type="radio" name="unit">
+        <strong>1 Unit</strong>
+        <span class="discount">10% Off</span>
+      </div>
+      <div>
+        <div class="price">$10.00 USD</div>
+        <div class="strike">$24.00 USD</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Middle Box -->
+  <div class="offer active" onclick="selectOffer(2)">
+    <div class="popular">MOST POPULAR</div>
+    <div class="offer-header">
+      <div class="left">
+        <input type="radio" name="unit" checked>
+        <strong>2 Unit</strong>
+        <span class="discount">20% Off</span>
+      </div>
+      <div>
+        <div class="price">$18.00 USD</div>
+        <div class="strike">$24.00 USD</div>
+      </div>
+    </div>
+
+    <div class="details">
+      <div class="row">
+        <div>
+          <label>#1 Size</label>
+          <select>
+            <option>S</option><option>M</option><option>L</option>
+          </select>
+        </div>
+        <div>
+          <label>Colour</label>
+          <select>
+            <option>Black</option><option>White</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>#2 Size</label>
+          <select>
+            <option>S</option><option>M</option><option>L</option>
+          </select>
+        </div>
+        <div>
+          <label>Colour</label>
+          <select>
+            <option>Colour</option><option>Black</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Box-->
+  <div class="offer" onclick="selectOffer(3)">
+    <div class="offer-header">
+      <div class="left">
+        <input type="radio" name="unit">
+        <strong>3 Unit</strong>
+        <span class="discount">30% Off</span>
+      </div>
+      <div>
+        <div class="price">$24.00 USD</div>
+        <div class="strike">$24.00 USD</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Free Delivery</span>
+    <strong>Total : $18.00 USD</strong>
+  </div>
+
+  <button>＋ Add to Cart</button>
+</div>
+
+<script>
+function selectOffer(index) {
+  document.querySelectorAll('.offer').forEach((box, i) => {
+    box.classList.toggle('active', i === index - 1);
+    box.querySelector('input').checked = (i === index - 1);
+  });
+}
+</script>
+
+</body>
+</html>
